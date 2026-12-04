@@ -3,56 +3,96 @@
 <title>Jupiter Approach: land on every moon of Jupiter</title>
 <meta name="description" content="A near-future lunar-lander game. Stormwell plants gas-siphon bases on Jupiter's moons, one landing at a time. Play a free demo in your browser. Coming to iPad and iPhone.">
 <meta name="theme-color" content="#1B1D3A">
-<link rel="icon" href="play/favicon.png"><link rel="canonical" href="https://jupiter-approach.thecullenstudios.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="Jupiter Approach"><meta property="og:description" content="Land on every moon of Jupiter. Free demo in your browser."><meta property="og:url" content="https://jupiter-approach.thecullenstudios.com/"><meta property="og:image" content="https://jupiter-approach.thecullenstudios.com/play/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="play/favicon.png"><link rel="apple-touch-icon" href="play/favicon.png"><link rel="canonical" href="https://jupiter-approach.thecullenstudios.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jupiter Approach"><meta property="og:title" content="Jupiter Approach: land on every moon of Jupiter"><meta property="og:description" content="A near-future lunar-lander game on Jupiter's moons. Play the free demo in your browser: modern, 1953 and 1985 looks."><meta property="og:url" content="https://jupiter-approach.thecullenstudios.com/"><meta property="og:image" content="https://jupiter-approach.thecullenstudios.com/play/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Jupiter Approach title screen: Jupiter rising over the ice of Europa">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jupiter Approach: land on every moon of Jupiter"><meta name="twitter:description" content="A near-future lunar-lander game on Jupiter's moons. Free demo in your browser."><meta name="twitter:image" content="https://jupiter-approach.thecullenstudios.com/play/share.jpg">
+<link rel="preload" href="fonts/JosefinSans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* the brand faces, served from this site (no request to anyone else) */
+@font-face{font-family:"Josefin Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/JosefinSans.woff2) format("woff2")}
+@font-face{font-family:"Cabin";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/Cabin.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/SpaceMono.woff2) format("woff2")}
 :root{--ind:#1B1D3A;--teal:#1F6F78;--org:#F28C38;--cream:#F3DFBF;--rust:#A8432A;--gold:#F2C14E}
-*{box-sizing:border-box}body{margin:0;background:var(--ind);color:var(--cream);font:18px/1.6 "Cabin",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ind);color:var(--cream);font:18px/1.6 "Cabin",system-ui,sans-serif}
 a{color:var(--org)}main{max-width:1000px;margin:0 auto;padding:0 20px 60px}
-.hero{text-align:center;padding:56px 0 28px}
-.hero h1{margin:0;font:700 clamp(40px,9vw,84px)/1 "Josefin Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
-.hero h1 span{display:block;font-size:.42em;letter-spacing:.5em;color:var(--org);margin-top:.35em}
+.hero{text-align:center;padding:44px 0 28px}
+.sw{display:inline-block;background:var(--cream);padding:8px 16px 6px;border-radius:3px;margin-bottom:26px;line-height:0}
+.sw img{height:30px;width:auto}
+.hero h1{margin:0;font:700 clamp(40px,9vw,84px)/1 "Josefin Sans",system-ui,sans-serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:var(--cream);text-shadow:.06em .06em 0 var(--rust)}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.5em;margin-right:-.5em;color:var(--org);margin-top:.35em;text-shadow:none}
 .tag{display:inline-block;margin:18px 0 0;background:var(--rust);padding:6px 14px;font:13px "Space Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
-.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}
-.btn{display:inline-block;font:700 16px/1 "Josefin Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:16px 26px 14px;border-radius:2px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.4)}
-.btn.play{background:var(--org);color:var(--ind)}.btn.soon{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
-.note{text-align:center;font-size:14px;opacity:.75;margin:6px 0 0}
-.shot{display:block;width:100%;height:auto;border:1px solid rgba(243,223,191,.25);border-radius:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:34px 0}
-figure{margin:0}figcaption{font:12px "Space Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:8px;text-align:center}
-h2{font:700 20px "Josefin Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--org);margin:40px 0 8px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 34px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:28px 0 8px}
+.btn{display:inline-block;font:700 16px/1.15 "Josefin Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:17px 26px 13px;border-radius:2px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.btn.play{background:var(--org);color:var(--ind)}.btn.play:hover,.btn.play:focus-visible{background:#ffa255}
+.btn.soon{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none;font-size:13px;padding:13px 18px 10px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{text-align:center;font-size:15px;opacity:.8;margin:6px 0 0}
+.shot{display:block;width:100%;height:auto;border:1px solid rgba(243,223,191,.25);border-radius:4px;background:#0c0d1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:18px 0 0}
+figure{margin:0}figcaption{font:12px "Space Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:8px;text-align:center}
+figcaption b{display:block;font:700 15px "Josefin Sans",system-ui,sans-serif;letter-spacing:.14em;color:var(--cream);opacity:1}
+h2{font:700 20px/1.3 "Josefin Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--org);margin:44px 0 8px}
+p{margin:0 0 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 34px}
+.ships{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 0}
+.ships img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid rgba(243,223,191,.2);background:#22244a}
+.ships figcaption{text-align:left;text-transform:none;letter-spacing:0;font:14px/1.4 "Cabin",system-ui,sans-serif;opacity:.9}
+.ships figcaption b{font-size:14px;margin-bottom:2px;text-transform:uppercase}
+.offer{margin:34px auto 0;max-width:560px;text-align:center;border:1px solid var(--gold);padding:24px 18px 22px;border-radius:3px}
+.offer .price{font:700 46px/1 "Josefin Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.04em}
+.offer .k{font:12px "Space Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.offer p{margin:8px 0 0}
 #notify{margin:40px auto 0;max-width:520px;padding:18px;border:1px solid rgba(243,223,191,.3)}
 #notify[hidden]{display:none}#notify p{margin:0 0 10px}
 #notify .r{display:flex;gap:8px}#notify input[type=email]{flex:1;min-width:0;font:17px "Cabin",system-ui,sans-serif;padding:11px;border:0;border-radius:2px}
 #notify button{font:700 14px "Josefin Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--cream);color:var(--ind);border:0;padding:0 18px;border-radius:2px;cursor:pointer}
 .hp{position:absolute;left:-9999px}
-footer{text-align:center;font-size:14px;opacity:.8;padding:30px 20px 50px}
+footer{text-align:center;font-size:15px;opacity:.85;padding:30px 20px 50px}
+@media (max-width:560px){.ships{grid-template-columns:repeat(2,1fr)}.btn.play{width:100%}.hero{padding-top:30px}}
 </style></head><body><main>
-<div class="hero"><img src="stormwell-logo.png" alt="Stormwell" height="44" style="height:44px;width:auto;opacity:.9" onerror="this.remove()"><h1>Jupiter<span>Approach</span></h1>
+<div class="hero"><div class="sw"><img src="stormwell-logo.png" alt="Stormwell" width="130" height="30" onerror="this.parentNode.remove()"></div><h1>Jupiter<span>Approach</span></h1>
 <div class="tag">Many moons · one steady hand</div>
-<div class="btns"><a class="btn play" href="play/">Play free in your browser</a><span id="store"></span></div>
-<p class="note">Free demo: land on Europa. No sign-up. Works on desktop, iPad and phone.</p></div>
-<a href="play/"><img class="shot" src="img/europa.webp" alt="Eagle 2 descending to a pad on Europa with Jupiter in the sky" width="1000" height="750"></a>
+<div class="btns"><a class="btn play" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="hero">Play free in your browser</a><span id="store"></span></div>
+<p class="note">Free demo: three landings on Europa. No sign-up, nothing to install. Works on desktop, iPad and phone.</p></div>
+<a href="play/" aria-label="Play the free demo" data-umami-event="play_demo_clicked" data-umami-event-from="picture"><img class="shot" src="img/europa.webp" alt="Eagle 2 descending to a pad on Europa with Jupiter in the sky" width="1000" height="750"></a>
 <h2>Land on every moon of Jupiter</h2>
 <p>Stormwell, a near-future corporation, plants gas-siphon bases on Jupiter's moons, one landing at a time. You fly the lander. Bring it down slowly and level onto a marked pad, and a base goes up. Come in too fast, too tilted or too far sideways, and the wreck stays where it fell.</p>
 <div class="cols"><div><h2>Feel every moon</h2><p>Io pulls hard. Tiny rocks barely hold you down. Europa is slick ice. The far swarm moons spin, drift, shed boulders and throw rocks across your path.</p></div>
 <div><h2>Real moons, real data</h2><p>All 115 known moons of Jupiter, ordered and sized from published data, with six landers and missions beyond landing: rescues, supply drops and a Grand Tour against the clock.</p></div></div>
-<div class="grid"><figure><img class="shot" loading="lazy" src="img/base.webp" alt="A base coming online" width="1000" height="750"><figcaption>Modern</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="img/1953.webp" alt="The painted 1953 look" width="1000" height="750"><figcaption>1953</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="img/1985.webp" alt="The 1985 vector-arcade look" width="1000" height="750"><figcaption>1985</figcaption></figure></div>
-<h2>Three looks</h2><p>Play the modern Stormwell flight deck, a glowing 1985 vector-arcade display, or the painted 1953 space-age look. You can try all three in the free demo. Keyboard, touch and game controller all work.</p>
-<form id="notify" hidden method="post" novalidate><p><b>Tell me when it launches.</b> One email when Jupiter Approach is on the App Store. <a href="privacy.html">Privacy</a></p><div class="r"><input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Notify me</button></div><p class="note" id="nmsg" role="status"></p></form>
+<h2>Three looks, one game</h2><p>The same landing in three eras. Switch any time. All three are open in the free demo; keyboard, touch and game controller all work.</p>
+<div class="grid"><figure><img class="shot" loading="lazy" src="img/look-modern.webp" alt="Modern look: Eagle 2 on a pad on Europa, its base mast raised and a line running up to Jupiter" width="1000" height="625"><figcaption><b>Modern</b>The Stormwell flight deck</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/look-1953.webp" alt="1953 look: a painted finned rocket on Europa with its derrick up and a line to Jupiter" width="1000" height="625"><figcaption><b>1953</b>Painted space-age</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="img/look-1985.webp" alt="1985 look: the lander, pad and Jupiter drawn as glowing lines on black" width="1000" height="625"><figcaption><b>1985</b>Glowing vector arcade</figcaption></figure></div>
+<h2>Six landers</h2><p>Each one flies differently and has its own trick. Eagle 2 flies in the demo.</p>
+<div class="ships">
+<figure><img loading="lazy" src="play/full/lander-eagle2.webp" alt="Eagle 2" width="640" height="384"><figcaption><b>Eagle 2</b>The all-rounder every contract is tuned for.</figcaption></figure>
+<figure><img loading="lazy" src="play/full/lander-dowser.webp" alt="Dowser" width="640" height="384"><figcaption><b>Dowser</b>Light and twitchy, with eyes for trouble.</figcaption></figure>
+<figure><img loading="lazy" src="play/full/lander-bullwheel.webp" alt="Bullwheel" width="640" height="384"><figcaption><b>Bullwheel</b>Slow, heavy and very hard to push around.</figcaption></figure>
+<figure><img loading="lazy" src="play/full/lander-plumbline.webp" alt="Plumbline" width="640" height="384"><figcaption><b>Plumbline</b>Stands tall and slides sideways without tilting.</figcaption></figure>
+<figure><img loading="lazy" src="play/full/lander-highline.webp" alt="Highline" width="640" height="384"><figcaption><b>Highline</b>No crew, no windows: it lowers the base on a cable.</figcaption></figure>
+<figure><img loading="lazy" src="play/full/lander-holdfast.webp" alt="Holdfast" width="640" height="384"><figcaption><b>Holdfast</b>A spider with harpoons, built for rocks too small to hold you.</figcaption></figure>
+</div>
+<div class="offer"><div class="k">The full game · iPad and iPhone</div><div class="price" id="price">$4.99</div><p>One purchase. No ads. No subscription.</p><p style="opacity:.8;font-size:15px">Training, Io and Europa are free in the app. The Full Contract opens the other 113 moons.</p><div class="btns" style="margin-bottom:0"><span id="store2"></span><a class="btn play" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="offer">Try the free demo</a></div></div>
+<form id="notify" hidden method="post" novalidate><p><b>Tell me when it launches.</b> One email when Jupiter Approach is on the App Store, sent through Kit. <a href="privacy.html">Privacy</a></p><div class="r"><input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Notify me</button></div><p class="note" id="nmsg" role="status"></p></form>
 </main>
-<footer><a href="play/">Play the demo</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a><br>&copy; Cullen Studios</footer>
+<footer><a href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="footer">Play the demo</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a><br>&copy; Cullen Studios</footer>
 <script src="config.js"></script>
+<script src="stack.js"></script>
 <script>
-(function(){var S=window.SITE||{},el=document.getElementById('store');
-el.innerHTML=S.APPSTORE_URL?'<a class="btn play" style="background:var(--cream)" href="'+S.APPSTORE_URL.replace(/"/g,'')+'" rel="noopener">Download on the App Store</a>':'<span class="btn soon">Coming soon to iPad and iPhone</span>';
-var f=document.getElementById('notify');if(!S.NOTIFY_FORM_ENDPOINT)return;f.hidden=false;
+(function(){var S=window.SITE||{},K=window.DemoStack,h=S.APPSTORE_URL?'<a class="btn play" style="background:var(--cream)" href="'+S.APPSTORE_URL.replace(/"/g,'')+'" rel="noopener" data-umami-event="store_link_clicked">Download on the App Store</a>':'<span class="btn soon">Coming soon to iPad and iPhone</span>';
+document.getElementById('store').innerHTML=h;document.getElementById('store2').innerHTML=h;
+if(S.PRICE_TEXT)document.getElementById('price').textContent=S.PRICE_TEXT;
+/* a tagged link (utm_...) keeps its tags when the visitor goes on to the demo */
+var q=(location.search.match(/[?&]utm_(source|medium|campaign)=[^&#]*/g)||[]).map(function(x){return x.slice(1)}).join('&');
+if(q)[].forEach.call(document.querySelectorAll('a[href="play/"]'),function(a){a.setAttribute('href','play/?'+q)});
+if(!K)return;
+/* the shared stack (stack.js): cookieless counts, and the launch-email form if a Kit form is set. Each piece is off while its setting in config.js is empty. */
+K.config(S).start({visits:false});
+var f=document.getElementById('notify');if(!K.kitOn())return;f.hidden=false;
+f.email.addEventListener('focus',function(){if(!f.seen){f.seen=1;K.track('notify_me_clicked',{from:'landing'})}});
 f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('nmsg'),v=f.email.value.trim();
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent='That email does not look right.';return}
+if(!K.validEmail(v)){m.textContent='That email does not look right.';return}
 if(f.website.value){m.textContent='Thanks, noted.';return}
-var d=new FormData();d.append('email',v);d.append('embed','1');
-fetch(S.NOTIFY_FORM_ENDPOINT,{method:'POST',body:d,mode:'no-cors'}).then(function(){m.textContent='Thanks, noted. One email when it is out.';f.email.value=''}).catch(function(){m.textContent='Could not send that just now. Try again later.'})})})();
+m.textContent='Sending...';
+K.kitSubmit(v).then(function(){m.textContent='Thanks. Check your email: there may be a link to confirm.';f.email.value=''},function(){m.textContent='Could not send that just now. Try again later.'})})})();
 </script></body></html>

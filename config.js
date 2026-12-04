@@ -1,4 +1,14 @@
-/* The landing page's two settings (the demo page has its own, set at build time: see web/DEMO_NOTES.md).
-   APPSTORE_URL: empty = every button says "Coming soon to iPad and iPhone". Set it when the app is on the store.
-   NOTIFY_FORM_ENDPOINT: empty = the "Tell me when it launches" form is hidden. Set it to the email service's form URL to switch it on. */
-window.SITE = { APPSTORE_URL: '', NOTIFY_FORM_ENDPOINT: '' };
+/* Written by `python3 build.py --demo` from web/demo.config.json: change the settings there, not here. An empty value keeps that piece off. */
+window.SITE = {
+ "GAME_SLUG": "jupiter-approach",
+ "APPSTORE_URL": "",
+ "PRICE_TEXT": "$4.99",
+ "ANALYTICS_ENABLED": true,
+ "ANALYTICS_HOSTS": "jupiter-approach.thecullenstudios.com",
+ "CF_WEB_ANALYTICS_TOKEN": "",
+ "UMAMI_SCRIPT_URL": "https://cloud.umami.is/script.js",
+ "UMAMI_WEBSITE_ID": "43296fd5-9ab5-4f7b-b5ac-ff7fd303afec",
+ "KIT_FORM_ID": "",
+ "KIT_FORM_ACTION": "",
+ "KIT_TAG_ID": ""
+};
