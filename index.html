@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Written by `python3 build.py --demo` from web/pages/index.html: change it there, not here. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jupiter Approach: land on every moon of Jupiter</title>
 <meta name="description" content="A near-future lunar-lander game. Stormwell plants gas-siphon bases on Jupiter's moons, one landing at a time. Play a free demo in your browser. Coming to iPad and iPhone.">
@@ -24,6 +25,13 @@ a{color:var(--org)}main{max-width:1000px;margin:0 auto;padding:0 20px 60px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:28px 0 8px}
 .btn{display:inline-block;font:700 16px/1.15 "Josefin Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:17px 26px 13px;border-radius:2px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.4)}
 .btn.play{background:var(--org);color:var(--ind)}.btn.play:hover,.btn.play:focus-visible{background:#ffa255}
+.btn.alt{background:transparent;color:var(--cream);border:1px solid var(--cream);box-shadow:none}.btn.alt:hover,.btn.alt:focus-visible{background:rgba(243,223,191,.12)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:16px 0 0}
+.tier{border:1px solid rgba(243,223,191,.3);border-radius:3px;padding:16px 18px 18px;display:flex;flex-direction:column}
+.tier.hot{border:2px solid var(--org);background:rgba(242,140,56,.08)}
+.tier .k{font:12px "Space Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.tier b{font:700 22px/1.15 "Josefin Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tier p{margin:8px 0 14px;font-size:16px;flex:1}.tier .btn{text-align:center;font-size:14px;padding:14px 14px 11px}
 .btn.soon{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none;font-size:13px;padding:13px 18px 10px}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .note{text-align:center;font-size:15px;opacity:.8;margin:6px 0 0}
@@ -58,9 +66,10 @@ footer{text-align:center;font-size:15px;opacity:.85;padding:30px 20px 50px}
 </style></head><body><main>
 <div class="hero"><div class="sw"><img src="stormwell-logo.png" alt="Stormwell" width="130" height="30" onerror="this.parentNode.remove()"></div><h1>Jupiter<span>Approach</span></h1>
 <div class="tag">Many moons · one steady hand</div>
-<div class="btns"><a class="btn play" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="hero">Play free in your browser</a><span id="store"></span></div>
-<p class="note">Free demo: three landings on Europa. No sign-up, nothing to install. Works on desktop, iPad and phone.</p></div>
+<div class="btns"><a class="btn play" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="hero">Play free in your browser</a><span class="btn soon">Coming soon to iPad and iPhone</span></div>
+<p class="note">Free demo: one landing on Europa. No sign-up, nothing to install. Works on desktop, iPad and phone.</p></div>
 <a href="play/" aria-label="Play the free demo" data-umami-event="play_demo_clicked" data-umami-event-from="picture"><img class="shot" src="img/europa.webp" alt="Eagle 2 descending to a pad on Europa with Jupiter in the sky" width="1000" height="750"></a>
+
 <form id="notify" hidden method="post" novalidate><div class="nk">Coming to iPad and iPhone</div><h2>Tell me when it launches</h2><p>All 115 moons and six landers. Launch news and new games from Cullen Studios.</p><div class="r"><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email address" aria-label="Email address" required><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Notify me</button></div><p class="note" id="nmsg" role="status"></p><p class="small">Game news by email, through Kit. Unsubscribe any time. <a href="privacy.html">Privacy</a></p></form>
 <h2>Land on every moon of Jupiter</h2>
 <p>Stormwell, a near-future corporation, plants gas-siphon bases on Jupiter's moons, one landing at a time. You fly the lander. Bring it down slowly and level onto a marked pad, and a base goes up. Come in too fast, too tilted or too far sideways, and the wreck stays where it fell.</p>
@@ -79,21 +88,19 @@ footer{text-align:center;font-size:15px;opacity:.85;padding:30px 20px 50px}
 <figure><img loading="lazy" src="play/full/lander-highline.webp" alt="Highline" width="640" height="384"><figcaption><b>Highline</b>No crew, no windows: it lowers the base on a cable.</figcaption></figure>
 <figure><img loading="lazy" src="play/full/lander-holdfast.webp" alt="Holdfast" width="640" height="384"><figcaption><b>Holdfast</b>A spider with harpoons, built for rocks too small to hold you.</figcaption></figure>
 </div>
-<div class="offer"><div class="k">The full game · iPad and iPhone</div><div class="price" id="price">$4.99</div><p>One purchase. No ads. No subscription.</p><p style="opacity:.8;font-size:15px">Training, Io and Europa are free in the app. The Full Contract opens the other 113 moons.</p><div class="btns" style="margin-bottom:0"><span id="store2"></span><a class="btn play" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="offer">Try the free demo</a></div></div>
+<div class="offer"><div class="k">The full game · iPad and iPhone</div><div class="price" id="price">$4.99</div><p>One purchase. No ads. No subscription.</p><p style="opacity:.8;font-size:15px">Training, Io and Europa are free in the app. The Full Contract opens the other 113 moons.</p><div class="btns" style="margin-bottom:0"><span class="btn soon">Coming soon to iPad and iPhone</span><a class="btn play" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="offer">Try the free demo</a></div></div>
 
 </main>
 <footer><a href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="footer">Play the demo</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a><br><img src="img/cullen-studios.png" alt="Cullen Studios" width="130" height="74" style="display:block;margin:22px auto 8px;opacity:.9">&copy; Cullen Studios</footer>
 <script src="config.js"></script>
 <script src="stack.js"></script>
 <script>
-(function(){var S=window.SITE||{},K=window.DemoStack,h=S.APPSTORE_URL?'<a class="btn play" style="background:var(--cream)" href="'+S.APPSTORE_URL.replace(/"/g,'')+'" rel="noopener" data-umami-event="store_link_clicked">Download on the App Store</a>':'<span class="btn soon">Coming soon to iPad and iPhone</span>';
-document.getElementById('store').innerHTML=h;document.getElementById('store2').innerHTML=h;
-if(S.PRICE_TEXT)document.getElementById('price').textContent=S.PRICE_TEXT;
+(function(){var S=window.SITE||{},K=window.DemoStack;
 /* a tagged link (utm_...) keeps its tags when the visitor goes on to the demo */
 var q=(location.search.match(/[?&]utm_(source|medium|campaign)=[^&#]*/g)||[]).map(function(x){return x.slice(1)}).join('&');
 if(q)[].forEach.call(document.querySelectorAll('a[href="play/"]'),function(a){a.setAttribute('href','play/?'+q)});
 if(!K)return;
-/* the shared stack (stack.js): cookieless counts, and the launch-email form if a Kit form is set. Each piece is off while its setting in config.js is empty. */
+/* the shared stack (stack.js): cookieless counts, and the email form if a Kit form is set. Each piece is off while its setting in config.js is empty. */
 K.config(S).start({visits:false});
 var f=document.getElementById('notify');if(!K.kitOn())return;f.hidden=false;
 f.email.addEventListener('focus',function(){if(!f.seen){f.seen=1;K.track('notify_me_clicked',{from:'landing'})}});
