@@ -22,6 +22,8 @@
          DemoStack.playing(true|false)             // tell it when the player is actually playing: sends play_minutes (1, 3, 5, 10, 20, 30) and play_time
          DemoStack.kitOn()                         // is the email form switched on?
          DemoStack.kitSubmit(email).then(ok, fail) // post the address to Kit; no page change
+         DemoStack.share(where, {title, text}, ui)  // the Share button (Steve, Dec 7): the phone's own share sheet, else copy the link, else show it. Resolves 'native' | 'copy' | 'manual' | 'cancel'.
+                                                   // where = landing | title | end_card | daily | panel | thanks. ui(how, url) shows the page's own note for 'copy' and 'manual'. Sends share_clicked and share_done.
    start() itself sends page_view (to the counter only; also with {visits:false}), return_visit (first seen on an earlier calendar day) and session_10min.
    playing() counts whole seconds, one per second, only while it is true and the tab is visible. */
 (function (w) {
@@ -110,5 +112,19 @@
     var fd = new FormData(); fd.append('email_address', email); if (C.KIT_TAG_ID) fd.append('tags[]', C.KIT_TAG_ID);
     return fetch(kit, { method: 'POST', body: fd, mode: 'no-cors' }).then(function () { track('notify_me_submitted', { game: C.GAME_SLUG || '' }); });
   }
-  var api = w.DemoStack = { config: config, start: start, track: track, playing: playing, kitOn: function () { return !!kit; }, kitSubmit: kitSubmit, validEmail: validEmail };
+  function shareUrl(where) { return 'https://' + (C.SHARE_HOST || ((C.GAME_SLUG || 'game') + '.thecullenstudios.com')) + '/?utm_source=share_' + encodeURIComponent(where) + '&utm_medium=share'; }
+  function copyText(t) {   // true if the link went to the clipboard
+    function old() { try { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); var ok = document.execCommand('copy'); document.body.removeChild(a); return ok; } catch (e) { return false; } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return old(); }); } catch (e) {}
+    return Promise.resolve(old());
+  }
+  function share(where, words, ui) {
+    var url = shareUrl(where), data = { title: (words && words.title) || '', text: (words && words.text) || '', url: url };
+    track('share_clicked', { from: where });
+    function done(how) { track('share_done', { from: where, how: how }); try { if (ui && how !== 'native') ui(how, url); } catch (e) {} return how; }
+    function fallback() { return copyText(url).then(function (ok) { if (ok) return done('copy'); try { if (ui) ui('manual', url); } catch (e) {} return 'manual'; }); }
+    try { if (navigator.share) return navigator.share(data).then(function () { return done('native'); }, function (e) { return e && e.name === 'AbortError' ? 'cancel' : fallback(); }); } catch (e) {}
+    return fallback();
+  }
+  var api = w.DemoStack = { config: config, start: start, track: track, playing: playing, kitOn: function () { return !!kit; }, kitSubmit: kitSubmit, share: share, shareUrl: shareUrl, validEmail: validEmail };
 })(window);
