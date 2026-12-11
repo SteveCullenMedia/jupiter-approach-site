@@ -1,7 +1,7 @@
 /* Written by `python3 build.py --demo` from web/demo.config.json: change the settings there, not here. An empty value keeps that piece off. */
 window.SITE = {
  "GAME_SLUG": "jupiter-approach",
- "APPSTORE_URL": "",
+ "APPSTORE_URL": "https://apps.apple.com/us/app/jupiter-approach/id6843090135",
  "PRICE_TEXT": "$4.99",
  "ANALYTICS_ENABLED": true,
  "ANALYTICS_HOSTS": "jupiter-approach.thecullenstudios.com",
